@@ -1,0 +1,54 @@
+--- a/src/hardware/mixer.cpp
++++ b/src/hardware/mixer.cpp
+@@ -147,9 +147,24 @@
+ 	}
+ }
+ 
++// Flight Deck. The host calls on the emulation thread, never from an audio callback.
++static const char* deckBus[] = {"SB","FM","SPKR"};
++static int deckLevel[] = {100,100,100};
++extern "C" __declspec(dllexport) void retro_flight_gain(unsigned bus, int percent) {
++    if (bus>=3 || percent<0 || percent>100 || deckLevel[bus]==percent) return;
++    deckLevel[bus]=percent;
++    MixerChannel* ch=MIXER_FindChannel(deckBus[bus]);
++    if(ch) ch->UpdateVolume();
++}
++
+ void MixerChannel::UpdateVolume(void) {
+ 	volmul[0]=(Bits)((1 << MIXER_VOLSHIFT)*scale*volmain[0]*mixer.mastervol[0]);
+ 	volmul[1]=(Bits)((1 << MIXER_VOLSHIFT)*scale*volmain[1]*mixer.mastervol[1]);
++    for(unsigned bus=0;bus<3;++bus) {
++        if(deckLevel[bus]!=100 && !strcasecmp(name,deckBus[bus])) {
++            for(int i=0;i<2;i++) volmul[i]=volmul[i]*deckLevel[bus]/100;
++        }
++    }
+ }
+ 
+ void MixerChannel::SetVolume(float _left,float _right) {
+--- a/src/hardware/sblaster.cpp
++++ b/src/hardware/sblaster.cpp
+@@ -633,10 +633,24 @@
+ 	SB_RaiseIRQ(SB_IRQ_8);
+ }
+ 
++#include "mem.h"
++// Tell Flight Deck about the first samples of the next 8-bit mono DMA block.
++// The listener runs on the emulation thread and never writes to game memory.
++using FlightSample = void (*)(const unsigned char*,unsigned,unsigned);
++static FlightSample flightSample = nullptr;
++extern "C" __declspec(dllexport) void retro_flight_sample(FlightSample fn) {
++    flightSample=fn;
++}
+ static void DSP_DoDMATransfer(DMA_MODES mode,Bitu freq,bool autoinit, bool stereo) {
+ 	char const * type;
+ 	//Fill up before changing state?
+ 	sb.chan->FillUp();
++    if(flightSample && mode==DSP_DMA_8 && sb.dma.chan && !stereo && MemBase) {
++        auto *ch=sb.dma.chan;
++        unsigned ptr=ch->pagebase+(ch->curraddr&0xffffu);
++        if (ptr<=0xa0000-64) flightSample(MemBase+ptr,ch->currcnt+1,unsigned(freq));
++    }
++
+ 
+ 	//Starting a new transfer will clear any active irqs?
+ 	sb.irq.pending_8bit = false;

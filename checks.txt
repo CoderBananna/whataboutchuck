@@ -1,0 +1,24 @@
+p51 0=192 1=192 2=192 cockpit=216
+fw190 0=192 1=192 2=192 cockpit=216
+f86 0=192 1=192 2=192 cockpit=216
+mig15 0=192 1=192 2=192 cockpit=216
+f4 0=192 1=192 2=192 cockpit=216
+mig21 0=204 1=204 2=204 cockpit=216
+b17 0=192 1=192 2=192
+b29 0=192 1=192 2=192
+b52 0=192 1=192 2=192
+f105 0=192 1=192 2=192
+l5 0=172 1=172
+me109 0=192 1=192 2=192
+me110 0=192 1=192 2=192
+me163 0=192 1=192 2=192
+me262 0=192 1=192 2=192
+mig17 0=192 1=192 2=192
+p47 0=192 1=192 2=192
+yak9 0=192 1=192 2=192
+53 available aircraft detail meshes passed
+Repeated tick, distance falloff and time jump passed
+64 simultaneous trails = 12276 faces
+Level flight suppressed
+32 formation slots = 6204 faces
+Peer replacement and full reset passed

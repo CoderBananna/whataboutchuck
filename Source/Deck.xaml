@@ -1,0 +1,263 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Air Combat   •   Flight Deck   •   7.6.0" Background="#091521" Foreground="#F4F7FC" Width="1136" Height="775" MinWidth="725" MinHeight="505" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="15" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#DFEAF2"/><Setter Property="Background" Value="#152534"/><Setter Property="BorderBrush" Value="#334656"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Padding" Value="14,7"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Card" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Card" Property="BorderBrush" Value="#FFBB59"/><Setter TargetName="Card" Property="Opacity" Value=".88"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Card" Property="BorderBrush" Value="White"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="Card" Property="Opacity" Value=".65"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="Card" Property="Opacity" Value=".45"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="choice" TargetType="RadioButton">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#D3E1EF"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton"><Border x:Name="Box" CornerRadius="4" BorderThickness="1" BorderBrush="#324456" Background="#142332" Padding="12,8">
+   <DockPanel><Ellipse x:Name="Dot" DockPanel.Dock="Left" Width="13" Height="13" Fill="#101C28" Stroke="#728498" StrokeThickness="2" Margin="0,0,8,0"/><ContentPresenter VerticalAlignment="Center"/></DockPanel>
+   </Border><ControlTemplate.Triggers>
+    <Trigger Property="IsChecked" Value="True"><Setter TargetName="Dot" Property="Fill" Value="#FFB548"/><Setter TargetName="Dot" Property="Stroke" Value="#724A25"/><Setter TargetName="Box" Property="Background" Value="#312B23"/><Setter TargetName="Box" Property="BorderBrush" Value="#ECAB52"/><Setter Property="Foreground" Value="#FFD397"/></Trigger>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#F4C477"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="White"/></Trigger>
+   </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  
+
+ <Style x:Key="small" TargetType="TextBlock"><Setter Property="FontFamily" Value="Consolas"/><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Foreground" Value="#9DC1D4"/></Style>
+ <Style x:Key="lead" TargetType="TextBlock"><Setter Property="FontSize" Value="23"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="14,0,0,0"/></Style>
+ <Style x:Key="note" TargetType="TextBlock"><Setter Property="FontSize" Value="15"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="#B4C9DA"/><Setter Property="LineHeight" Value="22"/></Style>
+ <Style x:Key="option" TargetType="CheckBox"><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#E5F0FA"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+ <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+  <DockPanel><Border x:Name="track" DockPanel.Dock="Left" Width="34" Height="18" CornerRadius="10" BorderBrush="#597184" BorderThickness="1" Margin="0,0,11,0" Background="#21394D"><Ellipse x:Name="toggle" HorizontalAlignment="Left" Margin="2,0" Width="12" Height="12" Fill="#ABC2D6"/></Border><ContentPresenter VerticalAlignment="Center"/></DockPanel>
+  <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="toggle" Property="HorizontalAlignment" Value="Right"/><Setter TargetName="toggle" Property="Fill" Value="#FFE0A7"/><Setter TargetName="track" Property="Background" Value="#8B5F26"/><Setter TargetName="track" Property="BorderBrush" Value="#FFB755"/></Trigger>
+  <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="track" Property="BorderBrush" Value="#FFCF7B"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="track" Property="BorderBrush" Value="White"/></Trigger>
+  <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger></ControlTemplate.Triggers>
+ </ControlTemplate></Setter.Value></Setter></Style>
+ <Style x:Key="flat" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="BorderThickness" Value="0"/><Setter Property="Foreground" Value="#A7C5DA"/><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="10,9"/></Style>
+ <Style x:Key="section" TargetType="Border"><Setter Property="Background" Value="#101F2F"/><Setter Property="BorderBrush" Value="#293D50"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="22,21"/></Style>
+ <Style x:Key="action" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="BorderBrush" Value="#FFCA73"/><Setter Property="Foreground" Value="#161D23"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Background" Value="#FFB550"/></Style>
+ </Window.Resources>
+ <Viewbox Stretch="Uniform"><Grid Width="1120" Height="736" Name="Board" Background="#091521">
+ <Grid.RowDefinitions><RowDefinition Height="360"/><RowDefinition Height="315"/><RowDefinition/></Grid.RowDefinitions>
+ <Grid Grid.RowSpan="2" Height="410" VerticalAlignment="Top">
+  <Image Name="Sky" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+  <Rectangle><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#CB061625"/><GradientStop Color="#96081624" Offset=".29"/><GradientStop Color="#000C1825" Offset=".59"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+  <Rectangle><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#45071320"/><GradientStop Color="#00091521" Offset=".3"/><GradientStop Color="#00091521" Offset=".6"/><GradientStop Color="#C8091521" Offset=".89"/><GradientStop Color="#091521" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+ </Grid>
+ <StackPanel Margin="43,32,0,0" HorizontalAlignment="Left">
+  <StackPanel Orientation="Horizontal" Height="26">
+   <Path Fill="#FFB754" Data="M1,4 L9,4 17,20 10,20Z M13,4 L21,4 29,20 22,20Z M25,4 L33,4 41,20 34,20Z" VerticalAlignment="Center"/>
+   <TextBlock Text="FLIGHT DECK" FontWeight="Bold" FontSize="17" Margin="13,0,0,0"/>
+   <TextBlock Text="  /  7.6.0" Style="{StaticResource small}" Margin="0,5,0,0"/>
+  </StackPanel>
+  <TextBlock Text="CHUCK YEAGER’S" FontSize="31" FontWeight="Bold" FontStyle="Italic" Foreground="#FFBF60" Margin="2,29,0,0"/>
+  <TextBlock Text="AIR COMBAT" FontSize="68" FontWeight="Black" FontStyle="Italic" Margin="-3,-17,0,0"/>
+  <TextBlock Text="ELECTRONIC ARTS     /     1991     /     MS-DOS" Style="{StaticResource small}" Foreground="#D0E1EC" Margin="4,0,0,0"/>
+  <StackPanel Orientation="Horizontal" Margin="3,34,0,0">
+   <Button Name="Fly" Style="{StaticResource action}" FontSize="20" Width="179" Height="61" IsDefault="True"><StackPanel Orientation="Horizontal"><Path Data="M0,0 L16,10 0,20 Z" Fill="#16222C" VerticalAlignment="Center" Margin="0,0,15,0"/><TextBlock Name="FlyText" Text="Fly now"/></StackPanel></Button>
+   <Button Name="Formation" Background="#F0123440" BorderBrush="#82DACB" Foreground="#A2F1DF" Width="199" Margin="13,0,0,0" FontSize="16" ToolTip="Duel another Mustang, fly in formation or try 32 simulated aircraft">
+    <StackPanel Orientation="Horizontal"><Path Data="M3,18 L7,8 11,18 7,16 Z M13,10 L17,0 21,10 17,8 Z M23,18 L27,8 31,18 27,16 Z" Fill="#8DE6D4" Margin="0,0,10,0" VerticalAlignment="Center"/><TextBlock Text="Multiplayer"/></StackPanel>
+   </Button>
+   <Button Name="Explore" Background="#EE0E2534" BorderBrush="#7BCBC3" Width="184" Margin="13,0,0,0" FontSize="16">
+    <StackPanel Orientation="Horizontal"><Path Data="M1,6 L11,1 21,6 21,17 11,22 1,17 Z M1,6 L11,11 21,6 M11,11 V22" Stroke="#9FE3E2" StrokeThickness="1.6" StrokeLineJoin="Round" Margin="0,0,12,0" VerticalAlignment="Center"/><TextBlock Text="Asset explorer"/></StackPanel>
+   </Button>
+   <Button Name="Compare" Background="#D10E2034" BorderBrush="#7B97AA" Width="190" Margin="13,0,0,0" FontSize="16">
+    <StackPanel Orientation="Horizontal"><Path Data="M0,1 H8 V19 H0Z M14,1 H22 V19 H14Z M11,-2 V22" Stroke="#9FE3E2" StrokeThickness="1.7" StrokeLineJoin="Round" Margin="0,0,13,0" VerticalAlignment="Center"/><TextBlock Text="Compare views"/></StackPanel>
+   </Button>
+   <Button Name="Quiz" Background="#F00E2034" BorderBrush="#7B97AA" Width="185" Margin="13,0,0,0" FontSize="16" ToolTip="Open all 102 startup questions and answers">
+    <StackPanel Orientation="Horizontal"><Path Data="M2,0 H13 L19,6 V22 H2 Z M13,0 V6 H19 M6,11 H15 M6,16 H13" Stroke="#FFCC77" StrokeThickness="1.6" StrokeLineJoin="Round" Margin="0,0,11,0" VerticalAlignment="Center"/><TextBlock Text="Startup quiz PDF"/></StackPanel>
+   </Button>
+  </StackPanel>
+ </StackPanel>
+ <Grid Grid.Row="1" Margin="30,0">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="357"/><ColumnDefinition Width="16"/><ColumnDefinition Width="343"/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Border Style="{StaticResource section}"><StackPanel>
+   <StackPanel Orientation="Horizontal" Margin="0,0,0,11"><Path Data="M1,2 H25 V18 H1 Z M13,18 V23 M6,23 H20" Stroke="#FFBF62" StrokeThickness="2" StrokeLineJoin="Round" VerticalAlignment="Center"/><TextBlock Style="{StaticResource lead}" Text="Display"/></StackPanel>
+   <UniformGrid Columns="2">
+    <RadioButton Name="Classic" GroupName="graphics" Style="{StaticResource choice}" Content="Original VGA" Margin="0,0,4,0" ToolTip="The original game image, enlarged with hard edges"/>
+    <RadioButton Name="HD" GroupName="graphics" Style="{StaticResource choice}" Content="Upscaled" Margin="4,0,0,0" ToolTip="Whole-frame pixel-art scaling"/>
+    <RadioButton Name="Redraw" GroupName="graphics" Style="{StaticResource choice}" Content="Redrawn" Margin="0,9,4,0" ToolTip="Terrain, aircraft, instruments and illustrated cockpit frames"/>
+    <RadioButton Name="Photo" GroupName="graphics" Style="{StaticResource choice}" Content="Photo cockpit" Margin="4,9,0,0" ToolTip="New photorealistic cockpit art with working instruments and redrawn scenery"/>
+   </UniformGrid>
+   <RadioButton Name="Seat" GroupName="graphics" Style="{StaticResource choice}" Content="3D cockpit    /    Hangar 47" Margin="0,7,0,0" ToolTip="Visit Hangar 47 after the quiz. Look around with F1–F6, the mouse or a headset."/>
+   <Grid Height="34" Margin="0,7,0,7"><Grid.ColumnDefinitions><ColumnDefinition Width="43"/><ColumnDefinition/><ColumnDefinition Width="43"/></Grid.ColumnDefinitions>
+    <Button Name="Smaller" Content="‹" FontSize="24" Padding="0,-3,0,0" AutomationProperties.Name="Smaller window"/><TextBlock Name="Dimensions" Grid.Column="1" Text="1024 × 768" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="17"/><Button Name="Larger" Grid.Column="2" Content="›" FontSize="24" Padding="0,-3,0,0" AutomationProperties.Name="Larger window"/>
+   </Grid>
+   <Button Name="Display" Height="34" Foreground="#FFCB7C" Content="Display and sound    ›"/>
+  </StackPanel></Border>
+  <Border Grid.Column="2" Style="{StaticResource section}"><StackPanel>
+   <StackPanel Orientation="Horizontal" Margin="0,0,0,18"><Path Data="M8,5 H20 Q25,5 27,16 Q29,27 21,20 L18,17 H10 L7,20 Q-1,27 1,16 Q3,5 8,5Z M5,11 H11 M8,8 V14 M18,13 H20 M21,10 H23" Stroke="#82E0D3" StrokeThickness="2" StrokeLineJoin="Round" VerticalAlignment="Center"/><TextBlock Style="{StaticResource lead}" Text="Flight controls"/></StackPanel>
+   <UniformGrid Columns="2"><RadioButton Name="Keys" Style="{StaticResource choice}" GroupName="input" Content="Keyboard" Margin="0,0,4,0"/><RadioButton Name="Mouse" Style="{StaticResource choice}" GroupName="input" Content="Mouse" Margin="4,0,0,0"/></UniformGrid>
+   <RadioButton Name="Stick" GroupName="input" Style="{StaticResource choice}" Content="Joystick or gamepad" Margin="0,9,0,0"/>
+   <TextBlock Name="ModeText" Style="{StaticResource note}" Height="60" Margin="1,13,0,2" Text="Fly with the arrow keys. Your keyboard stays active in every mode."/>
+   <Button Name="Configure" Height="42" Foreground="#A0EEE1" Content="Set up controller    ›"/>
+  </StackPanel></Border>
+  <Border Grid.Column="4" Style="{StaticResource section}"><StackPanel>
+   <StackPanel Orientation="Horizontal" Margin="0,0,0,18"><Path Data="M1,3 Q8,0 14,4 Q20,0 27,3 V23 Q20,20 14,24 Q8,20 1,23 Z M14,4 V24" Stroke="#8CC9F3" StrokeThickness="2" StrokeLineJoin="Round" VerticalAlignment="Center"/><TextBlock Style="{StaticResource lead}" Text="In flight"/></StackPanel>
+   <TextBlock Style="{StaticResource note}" Text="Right-drag to look. Press F6 to see the controls and left-drag to use them." Height="56"/>
+   <Grid Height="112" Margin="0,0,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="102"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <StackPanel><TextBlock Style="{StaticResource small}" Foreground="#FFCC7B" Text="F1–F6" Height="25"/><TextBlock Style="{StaticResource small}" Foreground="#FFCC7B" Text="Right drag" Height="25"/><TextBlock Style="{StaticResource small}" Foreground="#FFCC7B" Text="Home" Height="25"/><TextBlock Style="{StaticResource small}" Foreground="#FFCC7B" Text="Ctrl + F10" Height="25"/></StackPanel>
+    <StackPanel Grid.Column="1"><TextBlock Text="Look around" Height="25"/><TextBlock Text="Turn your head" Height="25"/><TextBlock Text="Centre 3D view" Height="25"/><TextBlock Text="Release mouse" Height="25"/></StackPanel>
+   </Grid>
+   <Grid Height="42"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="1.2*"/></Grid.ColumnDefinitions>
+    <Button Name="Guide" Margin="0,0,4,0" FontSize="14" Foreground="#B0D9F7" Content="Pilot’s notes"/>
+    <Button Name="Audit" Grid.Column="1" Margin="4,0,0,0" FontSize="14" Foreground="#FFCA74" Content="Keys and audit" ToolTip="Search the DOS controls and Flight Deck test results."/>
+   </Grid>
+  </StackPanel></Border>
+ </Grid>
+ <DockPanel Grid.Row="2" Margin="34,0,27,0">
+  <Button DockPanel.Dock="Right" Name="Folder" Style="{StaticResource flat}" Content="Open save folder"/>
+  <Button DockPanel.Dock="Right" Name="Browse" Style="{StaticResource flat}" Content="Choose game files"/>
+  <Ellipse Name="Light" Width="9" Height="9" Fill="#78DFBD" Margin="0,0,11,0"/>
+  <TextBlock Name="Status" FontSize="14" Foreground="#B3CFDE" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+ </DockPanel>
+ <Grid Name="Overlay" Grid.RowSpan="3" Background="#DB030C16" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
+  <Border Name="FormationPane" Width="885" Height="603" Style="{StaticResource section}" Padding="34,28" Visibility="Collapsed">
+   <Border.Resources>
+    <Style TargetType="TextBox"><Setter Property="Foreground" Value="#F0FBFF"/><Setter Property="Background" Value="#081724"/><Setter Property="BorderBrush" Value="#47718A"/><Setter Property="FontFamily" Value="Consolas"/><Setter Property="FontSize" Value="18"/><Setter Property="Padding" Value="11,9"/><Setter Property="CaretBrush" Value="White"/></Style>
+   </Border.Resources>
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="85"/><RowDefinition Height="52"/><RowDefinition Height="135"/><RowDefinition/><RowDefinition Height="49"/></Grid.RowDefinitions>
+    <StackPanel><TextBlock Text="TEST FLIGHT     /     MULTIPLAYER PREVIEW" Foreground="#FFBE60" Style="{StaticResource small}"/><TextBlock Text="Multiplayer" FontWeight="SemiBold" FontSize="30" Margin="0,4,0,0"/></StackPanel>
+    <UniformGrid Grid.Row="1" Columns="3">
+     <RadioButton Name="Host" GroupName="session" Style="{StaticResource choice}" Content="Host a flight" Margin="0,0,8,0"/>
+     <RadioButton Name="Join" GroupName="session" Style="{StaticResource choice}" Content="Join a flight" Margin="4,0,4,0"/>
+     <RadioButton Name="Crowd" GroupName="session" Style="{StaticResource choice}" Content="32 aircraft    /    Offline" Margin="8,0,0,0"/>
+    </UniformGrid>
+    <StackPanel Grid.Row="2" Margin="0,19,0,0" Name="NetworkFields">
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="140"/><ColumnDefinition Width="240"/></Grid.ColumnDefinitions>
+      <StackPanel Margin="0,0,15,0"><TextBlock Name="AddressLabel" Style="{StaticResource small}" Margin="0,0,0,8"/><TextBox Name="Address" MaxLength="15" AutomationProperties.Name="IPv4 address"/></StackPanel>
+      <StackPanel Grid.Column="1" Margin="0,0,15,0"><TextBlock Text="UDP PORT" Style="{StaticResource small}" Margin="0,0,0,8"/><TextBox Name="Port" Text="47547" MaxLength="5" AutomationProperties.Name="UDP port"/></StackPanel>
+      <StackPanel Grid.Column="2"><TextBlock Text="ROOM CODE" Style="{StaticResource small}" Margin="0,0,0,8"/><TextBox Name="RoomCode" CharacterCasing="Upper" MaxLength="16" AutomationProperties.Name="Room code"/></StackPanel>
+     </Grid>
+     <TextBlock Name="AddressHelp" Style="{StaticResource note}" Margin="0,10,0,0"/>
+    </StackPanel>
+    <StackPanel Name="CrowdHelp" Grid.Row="2" Margin="0,24,0,0" Visibility="Collapsed">
+     <TextBlock Text="A full formation on your own PC" FontSize="19" FontWeight="SemiBold" Foreground="#91E5D6"/>
+     <TextBlock Style="{StaticResource note}" Margin="0,9,0,0" Text="Fly with 32 moving aircraft from the six flyable types. Try a bank and look along the formation. This display test stays offline."/>
+    </StackPanel>
+    <Border Grid.Row="3" CornerRadius="5" Background="#0B1927" Padding="20,17" Margin="0,3,0,22">
+     <StackPanel>
+      <CheckBox Name="Duel" Style="{StaticResource option}" Content="Mustang duel     /     2 pilots with shared guns and damage" Foreground="#95F0DE"/>
+      <TextBlock Name="Takeoff" Margin="0,7,0,5" FontWeight="SemiBold"/>
+      <TextBlock Name="Meeting" Style="{StaticResource note}" Margin="0,0,0,10"/>
+      <TextBlock Name="Scope" Style="{StaticResource note}" Foreground="#E6C897"/>
+     </StackPanel>
+    </Border>
+    <DockPanel Grid.Row="4"><Button Name="FormationBack" Width="126" Content="Back"/><Button Name="FormationGo" DockPanel.Dock="Right" Style="{StaticResource action}" Width="212" FontSize="16"/><TextBlock Name="Rig" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#A5CBDA"/></DockPanel>
+   </Grid>
+  </Border>
+  <Border Name="DisplayPane" Width="876" Height="666" Style="{StaticResource section}" Padding="32,27" Visibility="Collapsed">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="82"/><RowDefinition/><RowDefinition Height="46"/></Grid.RowDefinitions>
+    <StackPanel><TextBlock Text="DISPLAY     /     4:3" Foreground="#FFBE60" Style="{StaticResource small}"/><TextBlock Text="Display and sound" FontWeight="SemiBold" FontSize="29" Margin="0,4,0,0"/></StackPanel>
+    <Grid Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="34"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <StackPanel>
+      <CheckBox Name="Full" Style="{StaticResource option}" Content="Full screen"/>
+      <CheckBox Name="ShowQuiz" Style="{StaticResource option}" Content="Show startup quiz" Margin="0,5,0,6" ToolTip="Leave off to go straight through startup. Tick to answer the aircraft question yourself."/>
+      <CheckBox Name="Geo" Style="{StaticResource option}" Content="Redraw aircraft polygons"/>
+      <CheckBox Name="PeriodGrid" Style="{StaticResource option}" Content="Ground reference dots" Margin="0,5,0,0" ToolTip="Show the original pattern of 81 points on the ground below 30,000 feet."/>
+      <CheckBox Name="PeriodShadows" Style="{StaticResource option}" Content="Original shadow limits" Margin="0,6,0,6" ToolTip="Use the original shadow slots. Leave off for banked silhouettes and larger formations."/>
+      <CheckBox Name="GroundArt" Style="{StaticResource option}" Content="Scenery textures" Margin="0,0,0,7" ToolTip="Add material detail to buildings, bridges, vehicles and terrain in the 3D world. Switch off for the original flat colours."/>
+      <CheckBox Name="SunGlare" Style="{StaticResource option}" Content="Sun glare" Margin="0,0,0,7" ToolTip="Gradually wash out the view when looking into the sun in 3D flight. Switch off to keep the sun disc without the wash."/>
+      <CheckBox Name="Skin" Style="{StaticResource option}" Content="Apply aircraft paint"/>
+      <CheckBox Name="Labels" Style="{StaticResource option}" Content="Target labels    /    F11" Margin="0,6,0,9" ToolTip="Ask the game for Target Info in 3D flight. Press F11 to hide or show it. Ctrl+T controls the game setting."/>
+      <TextBlock Style="{StaticResource small}" Text="DISPLAY RATE" Foreground="#87E1D0" Margin="0,0,0,8"/>
+      <UniformGrid Columns="3" Height="41">
+       <RadioButton Name="Slow" GroupName="hz" Content="60 Hz" Style="{StaticResource choice}" Margin="0,0,6,0"/>
+       <RadioButton Name="Medium" GroupName="hz" Content="90 Hz" Style="{StaticResource choice}" Margin="0,0,6,0"/>
+       <RadioButton Name="Fast" GroupName="hz" Content="120 Hz" Style="{StaticResource choice}"/>
+      </UniformGrid>
+      <TextBlock Style="{StaticResource note}" Text="OpenXR requests 90 or 120 Hz where supported. At 60 Hz it keeps the headset rate." Margin="0,6,0,14"/>
+      <CheckBox Name="XR" Style="{StaticResource option}" Content="OpenXR headset and controllers"/>
+      <TextBlock Style="{StaticResource note}" Text="Experimental. Selects 3D cockpit for this session. Use trigger or grip to operate controls." Margin="0,6,0,0"/>
+      <TextBlock Text="C   Historic campaign in Hangar 47" Foreground="#8FE1D6" FontSize="13" Margin="0,10,0,0" ToolTip="Choose Historic campaign in the 3D hangar. Progress is saved separately and aids that affect scoring switch off."/>
+     </StackPanel>
+     <StackPanel Grid.Column="2">
+      <TextBlock Style="{StaticResource small}" Text="COCKPIT ART AND AIRCRAFT PAINT" Foreground="#87E1D0"/>
+      <TextBlock Style="{StaticResource note}" Text="Your custom PNGs load over the supplied art at the start of each flight. Remove a file to restore the built-in look." Margin="0,9,0,12"/>
+      <Button Name="Overrides" Content="Open custom art folder    ›" Height="40" Foreground="#9FE3D9"/>
+      <CheckBox Name="Far" Style="{StaticResource option}" Content="Long-range scenery" Margin="0,11,0,0"/>
+      <CheckBox Name="Breakable" Style="{StaticResource option}" Content="Destructible buildings and bridges" Margin="0,10,0,0" IsEnabled="{Binding ElementName=Seat, Path=IsChecked}" ToolTip="Gunfire and missiles can bring down buildings and bridge spans during a 3D flight. Leave off for original scenery. Scoring and mission objectives stay unchanged."/>
+      <TextBlock Style="{StaticResource note}" Text="3D flight only. Wreckage lasts for the sortie." Margin="0,4,0,0"/>
+      <CheckBox Name="SamPass" Style="{StaticResource option}" Content="SAM launches (visual only)    /    Alt + J" Margin="0,10,0,0" IsEnabled="{Binding ElementName=Seat, Path=IsChecked}" ToolTip="Show missiles and smoke rising from sites in Vietnam. These effects cause no damage and leave scoring unchanged."/>
+      <TextBlock Style="{StaticResource note}" Text="US aircraft over Vietnam in the 3D cockpit." Margin="0,5,0,0"/>
+        
+        <TextBlock Style="{StaticResource small}" Text="INSTRUMENT REPLAY" Foreground="#A5D9FD" Margin="0,12,0,0"/>
+
+      <Button Name="Virtual" Margin="0,7,0,0" Content="Mustang replay in browser    ›" Height="40" Foreground="#B6DFF9"/>
+      <TextBlock Style="{StaticResource small}" Text="SOUND AND PERFORMANCE" Foreground="#87E1D0" Margin="0,15,0,6"/>
+      <TextBlock Name="SourceText" Style="{StaticResource note}" Margin="0,3,0,9"/>
+      <Grid Height="40"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Button Name="Mix" Content="Sound bank    ›" Foreground="#9FE3D9"/>
+      <Button Name="Timing" Grid.Column="2" Content="Timing log    ›" Foreground="#9FE3D9"/></Grid>
+     </StackPanel>
+    </Grid>
+    <Button Name="DisplayBack" Content="Done" Grid.Row="2" Style="{StaticResource action}" Width="152" HorizontalAlignment="Right"/>
+   </Grid>
+  </Border>
+  <Border Name="AudioPane" Width="750" Height="624" Style="{StaticResource section}" Padding="36,28" Visibility="Collapsed">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="82"/><RowDefinition/><RowDefinition Height="48"/></Grid.RowDefinitions>
+    <StackPanel><TextBlock Style="{StaticResource small}" Text="FLIGHT DECK     /     AUDIO" Foreground="#87E1D0"/><TextBlock FontSize="30" FontWeight="SemiBold" Text="Sound bank" Margin="0,4,0,0"/></StackPanel>
+    <StackPanel Grid.Row="1">
+     <UniformGrid Columns="3" Margin="0,0,0,8">
+      <RadioButton Name="Retail" GroupName="bank" Style="{StaticResource choice}" Content="Original DOS" Margin="0,0,5,0"/>
+      <RadioButton Name="Native" GroupName="bank" Style="{StaticResource choice}" Content="Flight Deck" Margin="4,0"/>
+      <RadioButton Name="Gus" GroupName="bank" Style="{StaticResource choice}" Content="Gravis UltraSound" Margin="5,0,0,0"/>
+     </UniformGrid>
+     <DockPanel Margin="0,4,0,16"><Button Name="Disk" DockPanel.Dock="Right" Content="Find Gravis disks    ›" Width="181" Height="39" Margin="12,0,0,0"/>
+      <TextBlock Name="DiskStatus" VerticalAlignment="Center" Style="{StaticResource note}"/></DockPanel>
+     <CheckBox Name="Chuck" Style="{StaticResource option}" Content="Chuck’s spoken warnings" Margin="0,0,0,5" ToolTip="Use the UltraSound recordings with any sound bank. Shift + 4 controls the on-screen card."/>
+     <TextBlock Name="ChuckHint" Style="{StaticResource note}" Margin="0,0,0,11"/>
+     <DockPanel><TextBlock Text="Recorded speech" FontSize="18" FontWeight="SemiBold"/><TextBlock Text="{Binding ElementName=Speech, Path=Value, StringFormat={}{0:0}%}" HorizontalAlignment="Right" Foreground="#FFBE60"/></DockPanel>
+     <Slider Name="Speech" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,8,0,14"/>
+     <DockPanel><TextBlock Text="Aircraft and effects" FontSize="18" FontWeight="SemiBold"/><TextBlock Text="{Binding ElementName=Effects, Path=Value, StringFormat={}{0:0}%}" HorizontalAlignment="Right" Foreground="#FFBE60"/></DockPanel>
+     <Slider Name="Effects" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,8,0,11"/>
+     <TextBlock Text="REPLACING A SOUND" Style="{StaticResource small}" Foreground="#87E1D0" Margin="0,3,0,10"/>
+     <TextBlock Text="Put a WAV in the sound folder, then restart the game. Try p51.wav for the Mustang or gear.wav for the undercarriage. Open the asset explorer to compare the banks." Style="{StaticResource note}"/>
+     <TextBlock Name="BankStatus" Style="{StaticResource note}" Foreground="#FFCC7B" Margin="0,10,0,0"/>
+    </StackPanel>
+    <DockPanel Grid.Row="2" LastChildFill="False">
+     <Button Name="Sounds" Content="Open sound folder    ›" Width="215" Foreground="#9FE3D9"/>
+     <Button Name="AudioBack" DockPanel.Dock="Right" Content="Done" Style="{StaticResource action}" Width="140"/>
+     <Button Name="AudioNotes" Content="File names    ›" Width="160" Margin="12,0,0,0"/>
+    </DockPanel>
+   </Grid>
+  </Border>
+  <Border Name="PadPane" Width="850" Height="512" Style="{StaticResource section}" Padding="34,28" Visibility="Collapsed">
+   <StackPanel>
+    <TextBlock Text="FLIGHT CONTROLS    /    LIVE INPUT" Style="{StaticResource small}" Foreground="#86DFD0"/>
+    <TextBlock Text="Joystick and gamepad" FontSize="30" FontWeight="SemiBold" Margin="0,3,0,21"/>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="446"/><ColumnDefinition Width="40"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <StackPanel>
+      <DockPanel Height="44"><Button Name="Refresh" DockPanel.Dock="Right" Content="Refresh" Margin="10,0,0,0"/><Button Name="Device" HorizontalContentAlignment="Stretch"><DockPanel><TextBlock DockPanel.Dock="Right" Text="  ›"/><TextBlock Name="DeviceName" TextTrimming="CharacterEllipsis" Text="Automatic"/></DockPanel></Button></DockPanel>
+      <TextBlock Text="Select the device name to cycle through connected controllers." Style="{StaticResource note}" Margin="0,9,0,17"/>
+      <DockPanel><TextBlock Name="Percent" DockPanel.Dock="Right" FontFamily="Consolas" Foreground="#FFBE60" Text="0%"/><TextBlock Text="Centre dead zone"/></DockPanel>
+      <Slider Name="Zone" Minimum="0" Maximum="30" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,10,0,15"/>
+      <CheckBox Name="Assist" Style="{StaticResource option}" Content="Use Flight Deck steering assist"/>
+      <CheckBox Name="Invert" Style="{StaticResource option}" Content="Reverse the vertical axis" Margin="0,16,0,16"/>
+      <TextBlock Style="{StaticResource note}" Text="For direct input, leave assist off and the dead zone at zero. In flight, press Esc and select System › Joystick to calibrate."/>
+     </StackPanel>
+     <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+      <Border Width="212" Height="212" CornerRadius="6" Background="#081522" BorderBrush="#3F6075" BorderThickness="1">
+       <Canvas Width="200" Height="200"><Path Data="M0,100 H200 M100,0 V200" Stroke="#344B5B" StrokeThickness="1"/><Ellipse Width="192" Height="192" Canvas.Left="4" Canvas.Top="4" Stroke="#334F67"/><Ellipse Name="ZoneRing" Stroke="#81C3DF" StrokeThickness="1"/><Ellipse Name="Raw" Fill="#99B9DDFF" Width="10" Height="10" Canvas.Left="95" Canvas.Top="95"/><Ellipse Name="Dot" Fill="#FFBB58" Width="14" Height="14" Canvas.Left="93" Canvas.Top="93"/></Canvas>
+      </Border>
+      <TextBlock Name="Reading" Text="No controller connected" HorizontalAlignment="Center" Style="{StaticResource small}" Margin="0,12,0,12"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"><TextBlock Name="B1" Text="  Button 1  " Padding="4" Background="#22374B"/><TextBlock Name="B2" Text="  Button 2  " Padding="4" Margin="9,0,0,0" Background="#22374B"/></StackPanel>
+     </StackPanel>
+    </Grid>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0"><Button Name="Cancel" Content="Back" Width="105" Height="44"/><Button Name="Use" Content="Use controller" Width="168" Style="{StaticResource action}" Margin="10,0,0,0"/></StackPanel>
+   </StackPanel>
+  </Border>
+  <Border Name="ViewPane" Width="1032" Height="700" Style="{StaticResource section}" Padding="24" Visibility="Collapsed">
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="792"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Grid Name="Frames" Width="784" Height="588" VerticalAlignment="Top" HorizontalAlignment="Left" ClipToBounds="True" Background="#07111C"><Image Name="Before" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/><Image Name="After" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality"/><Canvas><Rectangle Name="Edge" Width="2" Height="588" Fill="#FFE1A3"/></Canvas></Grid>
+    <Slider Name="Split" VerticalAlignment="Bottom" Margin="0,0,8,12" Minimum="0" Maximum="784" Value="392" SmallChange="16" LargeChange="78"/>
+    <StackPanel Grid.Column="1" Margin="16,0,0,0"><TextBlock Name="Scene" Text="LAST SWITCH" Style="{StaticResource small}" Foreground="#FFBE60"/><TextBlock Text="Compare views" FontWeight="Bold" FontSize="22" Margin="0,8,0,30" TextWrapping="Wrap"/>
+     <TextBlock Text="Left" Style="{StaticResource small}"/><TextBlock Text="Original VGA" FontSize="18" Margin="0,4,0,22"/>
+     <TextBlock Text="Right" Style="{StaticResource small}"/><TextBlock Name="RightStyle" Text="Enhanced" FontSize="18" Margin="0,4,0,25"/>
+     <TextBlock Text="Drag across the picture to compare the two views." Style="{StaticResource note}"/>
+     <TextBlock Text="F12 captures a pair in the older display modes. The 3D cockpit keeps the new view throughout." Style="{StaticResource note}" Margin="0,20,0,0"/>
+    </StackPanel>
+    <Button Name="GalleryStyle" Grid.Column="1" Content="Change style" VerticalAlignment="Bottom" Height="44" Margin="16,0,0,110"/><Button Name="Next" Grid.Column="1" Content="Next picture   ›" VerticalAlignment="Bottom" Height="44" Margin="16,0,0,55"/><Button Name="Return" Grid.Column="1" Content="Back" VerticalAlignment="Bottom" Height="44" Style="{StaticResource action}" Margin="16,0,0,0"/>
+   </Grid>
+  </Border>
+ </Grid>
+ </Grid></Viewbox>
+</Window>

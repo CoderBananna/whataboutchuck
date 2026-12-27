@@ -1,0 +1,98 @@
+--- a/src/cpu/core_normal.cpp
++++ b/src/cpu/core_normal.cpp
+@@ -27,6 +27,7 @@
+ #include "pic.h"
+ #include "fpu.h"
+ #include "paging.h"
++#include "render.h"
+ 
+ #if C_DEBUG
+ #include "debug.h"
+@@ -138,9 +139,87 @@
+ 
+ #define EALookupTable (core.ea_table)
+ 
++// Air Combat, GPL-2.0-or-later. Install listeners while emulation is idle.
++// All views belong to DOSBox. Borrow them only during the callback.
++using YClipFn = void (*)(const Bit8u*, Bit16u, Bit16u, Bit16u, const Bit32u*);
++using YRenderFn = void (*)(const Bit8u*, const Bit16u*, const Bit32u*);
++
++namespace YGraphics {
++enum : Bit8u { Model = 1, Terrain = 2, Instruments = 4 };
++static YClipFn clip = nullptr;
++static YRenderFn terrain = nullptr, instruments = nullptr;
++
++struct Sites {
++	Bit8u mask[65536] = {};
++
++	Sites() {
++		mask[0xb132] = mask[0xb286] = mask[0xe266] = mask[0xe0ec] = Model;
++	}
++	void replace(Bit8u flag, const Bit16u* ips, unsigned count) {
++		if (count > 65536 || (count && !ips)) return;
++		for (auto& site : mask) site &= ~flag;
++		for (unsigned i = 0; i < count; ++i) mask[ips[i]] |= flag;
++	}
++};
++static Sites sites;
++
++static __attribute__((noinline)) void observe(Bit16u ip, Bit8u mask)
++{
++	// Use direct conventional RAM, avoiding paging and device handlers.
++	if (cpu.pmode || core.cseip >= 0xa0000 || !MemBase) return;
++	const auto *palette = render.pal.lut.b32;
++	if ((mask & Model) && clip && core.cseip <= 0xa0000 - 6) {
++		const auto *code = MemBase + core.cseip;
++		const bool call = ip == 0xb132 || ip == 0xb286;
++		if (call ? code[0] == 0x9a :
++		    (code[0] == 0x5f && code[1] == 0x5e && code[2] == 0x5d &&
++		     code[3] == 0xc2 && code[4] == 6 && code[5] == 0))
++			clip(MemBase, SegValue(cs), ip, SegValue(ds), palette);
++	}
++	// Let independent passes listen to the same sites. Each validates its
++	// own code signatures and segment bounds before interpreting the data.
++	if (((mask & Terrain) && terrain) || ((mask & Instruments) && instruments)) {
++		const Bit16u regs[14] = {SegValue(cs), ip, SegValue(ds), SegValue(es),
++		                         SegValue(ss), reg_sp, reg_ax, reg_bx, reg_cx,
++		                         reg_dx, reg_si, reg_di, reg_bp, 0};
++		if ((mask & Terrain) && terrain) terrain(MemBase, regs, palette);
++		if ((mask & Instruments) && instruments) instruments(MemBase, regs, palette);
++	}
++}
++
++static inline void poll()
++{
++	const Bit16u ip = reg_ip;
++	const Bit8u mask = sites.mask[ip];
++	if (GCC_UNLIKELY(mask)) observe(ip, mask);
++}
++} // namespace YGraphics
++
++extern "C" __declspec(dllexport) void retro_yclip_set(YClipFn listener)
++{
++	YGraphics::clip = listener;
++}
++extern "C" __declspec(dllexport) void retro_yterrain_set(YRenderFn listener)
++{
++	YGraphics::terrain = listener;
++}
++extern "C" __declspec(dllexport) void retro_yinstruments_set(YRenderFn listener)
++{
++	YGraphics::instruments = listener;
++}
++extern "C" __declspec(dllexport) void retro_yterrain_watch(const Bit16u* ips, unsigned count)
++{
++	YGraphics::sites.replace(YGraphics::Terrain, ips, count);
++}
++extern "C" __declspec(dllexport) void retro_yinstruments_watch(const Bit16u* ips, unsigned count)
++{
++	YGraphics::sites.replace(YGraphics::Instruments, ips, count);
++}
++
+ Bits CPU_Core_Normal_Run(void) {
+ 	while (CPU_Cycles-->0) {
+ 		LOADIP;
++		YGraphics::poll();
+ 		core.opcode_index=cpu.code.big*0x200;
+ 		core.prefixes=cpu.code.big;
+ 		core.ea_table=&EATable[cpu.code.big*256];

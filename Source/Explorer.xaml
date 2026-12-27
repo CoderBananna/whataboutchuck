@@ -1,0 +1,102 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Asset explorer   /   Flight Deck" Background="#091521" Foreground="#F4F7FC" Width="1136" Height="775" MinWidth="760" MinHeight="520" WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="15" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Background" Value="#162B3D"/><Setter Property="Foreground" Value="#DFECF5"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Padding" Value="15,9"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Body" Background="{TemplateBinding Background}" BorderBrush="#3A5165" BorderThickness="1" CornerRadius="4" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Body" Property="BorderBrush" Value="#FFBE60"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Body" Property="BorderBrush" Value="White"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Body" Property="Opacity" Value=".65"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Body" Property="Opacity" Value=".32"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ListBoxItem">
+    <Setter Property="Foreground" Value="#D6E2EF"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="ListBoxItem">
+     <Border x:Name="Row" BorderBrush="Transparent" BorderThickness="3,0,0,0" Background="Transparent" Padding="13,8"><ContentPresenter/></Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#192E3F"/></Trigger>
+      <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#243B4B"/><Setter TargetName="Row" Property="BorderBrush" Value="#FFBE60"/><Setter Property="Foreground" Value="#FFD18C"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="meta" TargetType="TextBlock"><Setter Property="FontSize" Value="13"/><Setter Property="Foreground" Value="#8EDECF"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+ </Window.Resources>
+ <Viewbox Stretch="Uniform">
+ <Grid Name="Board" Width="1120" Height="736" Background="#091521">
+  <Grid.RowDefinitions><RowDefinition Height="90"/><RowDefinition/><RowDefinition Height="55"/></Grid.RowDefinitions>
+  <Grid Margin="30,0">
+   <StackPanel VerticalAlignment="Center">
+    <StackPanel Orientation="Horizontal"><Path Fill="#FFB754" Data="M1,4 L9,4 17,20 10,20Z M13,4 L21,4 29,20 22,20Z M25,4 L33,4 41,20 34,20Z" VerticalAlignment="Center" Width="32" Height="13" Stretch="Fill"/>
+    <TextBlock Style="{StaticResource meta}" Text="FLIGHT DECK    /    AIR COMBAT" Margin="10,0,0,0"/></StackPanel>
+    <TextBlock Text="Asset explorer" FontSize="30" FontWeight="SemiBold"/>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+    <Button Name="Visuals" Width="146" Content="Graphics"/>
+    <Button Name="Audio" Width="181" Content="Sound and music" Margin="6,0,0,0"/>
+    <Button Name="Close" Content="Back to launcher" Margin="34,0,0,0" Background="#0C1C2B" Foreground="#94DCD3"/>
+   </StackPanel>
+  </Grid>
+  <Grid Grid.Row="1" Margin="30,0"><Grid.ColumnDefinitions><ColumnDefinition Width="314"/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <Border Background="#101F2D" BorderBrush="#25394B" BorderThickness="1" CornerRadius="7">
+    <DockPanel>
+     <Grid DockPanel.Dock="Top" Margin="13">
+       <TextBox Name="Search" Background="#07131D" Foreground="White" CaretBrush="White" BorderBrush="#3B5263" Padding="12,8" AutomationProperties.Name="Search the collection"/>
+       <TextBlock Name="Hint" Text="Search the collection" IsHitTestVisible="False" Foreground="#8FA9BD" Margin="13,0" VerticalAlignment="Center"/>
+     </Grid>
+     <ListBox Name="Items" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="False">
+      <ListBox.GroupStyle><GroupStyle><GroupStyle.HeaderTemplate><DataTemplate>
+       <Border Background="#0C1A26" Padding="16,7"><TextBlock Text="{Binding Name}" Style="{StaticResource meta}"/></Border>
+      </DataTemplate></GroupStyle.HeaderTemplate></GroupStyle></ListBox.GroupStyle>
+      <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/></DataTemplate></ListBox.ItemTemplate>
+     </ListBox>
+    </DockPanel>
+   </Border>
+   <Border Grid.Column="2" Background="#101F2D" BorderBrush="#25394B" BorderThickness="1" CornerRadius="7" Padding="20,16">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="37"/><RowDefinition Height="54"/><RowDefinition/><RowDefinition Height="50"/></Grid.RowDefinitions>
+     <TextBlock Name="Name" FontSize="24" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+     <UniformGrid Grid.Row="1" Name="Levels" Columns="3" VerticalAlignment="Center">
+      <Button Name="L0" Margin="0,0,4,0"/><Button Name="L1" Margin="3,0"/><Button Name="L2" Margin="4,0,0,0"/>
+     </UniformGrid>
+     <Grid Grid.Row="2" Background="#081521" Margin="0,8,0,6">
+      <Image Name="Picture" Stretch="Uniform"/>
+      <StackPanel Name="Angles" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Background="#E4101F2D" Margin="0,0,0,10">
+       <Button Name="Prev" Content="↶" FontSize="21" Padding="13,1" AutomationProperties.Name="Previous view"/>
+       <TextBlock Name="Angle" Width="92" TextAlignment="Center" Style="{StaticResource meta}"/>
+       <Button Name="Next" Content="↷" FontSize="21" Padding="13,1" AutomationProperties.Name="Next view"/>
+      </StackPanel>
+      <Grid Name="Studio" Margin="28,20"><Grid.RowDefinitions><RowDefinition Height="28"/><RowDefinition Height="119"/><RowDefinition Height="54"/><RowDefinition Height="55"/><RowDefinition/></Grid.RowDefinitions>
+       <DockPanel><TextBlock Name="Format" Style="{StaticResource meta}"/><TextBlock Name="Time" HorizontalAlignment="Right" FontFamily="Consolas" Foreground="#FFD08B" VerticalAlignment="Center"/></DockPanel>
+       <Grid Grid.Row="1" Name="Scope" Background="#0F2333" Margin="0,10,0,15" Cursor="Hand" ToolTip="Click the waveform to play from here">
+        <Rectangle Height="1" Fill="#365467"/>
+        <Path Name="Wave" Fill="#7FDACD"/>
+        <Rectangle Name="Head" Width="2" HorizontalAlignment="Left" Fill="#FFB754"/>
+       </Grid>
+       <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Top">
+        <Button Name="Play" Width="134" Background="#FFBE60" Foreground="#102334" Content="▶   Play"/>
+        <Button Name="Stop" Content="Stop" Width="96" Margin="8,0,0,0"/>
+        <Button Name="Loop" Content="Loop" Width="96" Margin="8,0,0,0"/>
+        <TextBlock Name="FileId" Foreground="#ACC3D6" VerticalAlignment="Center" Margin="20,0,0,0"/>
+       </StackPanel>
+       <Grid Name="Power" Grid.Row="3"><Grid.ColumnDefinitions><ColumnDefinition Width="153"/><ColumnDefinition/><ColumnDefinition Width="152"/></Grid.ColumnDefinitions>
+        <TextBlock Name="Setting" Style="{StaticResource meta}"/>
+        <Slider Name="Throttle" Grid.Column="1" Value="70" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" AutomationProperties.Name="Throttle"/>
+        <Button Name="Burn" Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center" Content="Afterburner"/>
+       </Grid>
+       <StackPanel Grid.Row="4" VerticalAlignment="Center"><TextBlock Text="IN THE GAME" Style="{StaticResource meta}" Margin="0,0,0,4"/><TextBlock Name="Trigger" TextWrapping="Wrap" Foreground="#D7E4EF" LineHeight="20"/></StackPanel>
+      </Grid>
+      <Border Name="Notice" Background="#F7081521" Padding="50,0"><TextBlock Name="Message" Foreground="#FFCB7E" FontSize="17" VerticalAlignment="Center" HorizontalAlignment="Center" TextWrapping="Wrap"/></Border>
+     </Grid>
+     <TextBlock Name="Info" Foreground="#B4CADB" TextWrapping="Wrap" VerticalAlignment="Center" Grid.Row="3" LineHeight="20" MaxHeight="48"/>
+    </Grid>
+   </Border>
+  </Grid>
+  <DockPanel Grid.Row="2" Margin="30,0">
+   <TextBlock Name="Count" Style="{StaticResource meta}" Width="332"/>
+   <TextBlock Name="Keys" VerticalAlignment="Center" Foreground="#ACC3D6"/>
+  </DockPanel>
+ </Grid></Viewbox>
+</Window>

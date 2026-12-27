@@ -1,0 +1,45 @@
+# Local tools and build intermediates
+.vs/
+.vscode/
+__pycache__/
+*.pyc
+*.pdb
+*.obj
+*.o
+*.tmp
+*.user
+Thumbs.db
+.DS_Store
+.env
+.env.*
+# Local sessions, QA output and captures
+*.log
+*.ini
+*.f32
+*.s16
+/Engine/*.csv
+/Engine/*.bmp
+/Engine/*.mp4
+/Engine/failure.txt
+/Game/
+/Saves/
+/Profiles/
+/Captures/
+# Keep personal game files outside Git.
+YEAGER.EXE
+/Engine/*.LIB
+/Engine/*.SAV
+/Engine/*.GUS
+1a.lib
+1A.LIB
+1b.lib
+1B.LIB
+2a.lib
+2A.LIB
+2b.lib
+2B.LIB
+3a.lib
+3A.LIB
+4a.lib
+4A.LIB
+yeager.exe
